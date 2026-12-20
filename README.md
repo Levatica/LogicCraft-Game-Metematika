@@ -1,2 +1,10 @@
 # LogicCraft-Game-Metematika
 Think in patterns. One logic. Challenge your mind through mathematical puzzles, number guessing, and logical patterns. Two games, endless possibilities.
+
+# Website Dibuat Oleh 
+Website Ini dibuat oleh kelompok dari Mata Kuliah Logika Matematika :
+- Said Nabil Pasha
+- Anderi Yanto
+- Muhammad Sa'dillah
+
+Thanks Sudah Mampir, dan mencobanya 🌷🌷🌷
