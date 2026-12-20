@@ -10,5 +10,9 @@ Website Ini dibuat oleh kelompok dari Mata Kuliah Logika Matematika :
 Thanks Sudah Mampir, dan mencobanya 🌷🌷🌷
 
 # Preview
+Preview 1 :
+![Tampilan LogicCraft](img1.png)
 
+Preview 2 : 
+![Tampilan LogicCraft](img2.png)
 
