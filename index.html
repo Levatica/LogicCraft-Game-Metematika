@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LogicCraft — Game Logika Matematika</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div class="logo">LC.</div>
+
+    <div class="nav-links">
+        <a href="#home" data-i18n="navHome">BERANDA</a>
+        <a href="#games" data-i18n="navGames">PERMAINAN</a>
+        <a href="#about" data-i18n="navAbout">TENTANG</a>
+    </div>
+
+    <div class="nav-right">
+
+        <select class="language-select"
+            id="language-select"
+            aria-label="Pilih bahasa"
+            onchange="changeLanguage(this.value)">
+
+            <option value="id">ID</option>
+            <option value="en">EN</option>
+
+        </select>
+
+        <button class="theme-toggle" id="theme-toggle"
+            type="button" onclick="toggleTheme()" aria-label="Ganti tema">
+            ☀ TERANG
+        </button>
+
+        <button class="nav-action"
+            onclick="scrollToGames()"
+            data-i18n="launch">
+            MULAI →
+        </button>
+
+    </div>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div>
+
+        <div class="eyebrow" data-i18n="eyebrow">
+            01 / LOGIKA & MATEMATIKA
+        </div>
+
+        <h1>
+            <span data-i18n="heroLine1">Berpikir dalam</span><br>
+            <span data-i18n="heroLine2">pola.</span><br>
+            <span data-i18n="heroLine3">Satu <span class="highlight">logika.</span></span>
+        </h1>
+
+        <p class="hero-description" data-i18n="heroDesc">
+            Tantang kemampuan berpikirmu melalui teka-teki matematika,
+            tebak angka, dan pola logika. Dua permainan,
+            berbagai kemungkinan.
+        </p>
+
+        <div class="hero-buttons">
+
+            <button class="primary-btn"
+                onclick="scrollToGames()"
+                data-i18n="startPlaying">
+                ↓ MULAI BERMAIN
+            </button>
+
+            <button class="secondary-btn"
+                onclick="showAbout()"
+                data-i18n="aboutProject">
+                TENTANG PROYEK
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- PREVIEW -->
+
+    <div class="preview">
+
+        <div class="preview-card" onclick="startGuessGame()">
+            <div>
+                <div class="preview-icon icon-green">?</div>
+                <h3 data-i18n="guessTitle">Tebak Angka</h3>
+                <p data-i18n="logic01">LOGIKA / 01</p>
+            </div>
+            <div class="preview-number">01 — 100</div>
+        </div>
+
+        <div class="preview-card" onclick="startSequenceGame()">
+            <div>
+                <div class="preview-icon icon-orange">∑</div>
+                <h3 data-i18n="sequenceTitle">Deret Matematika</h3>
+                <p data-i18n="math02">MATEMATIKA / 02</p>
+            </div>
+            <div class="preview-number" data-i18n="findPattern">
+                TEMUKAN POLA
+            </div>
+        </div>
+
+        <div class="preview-card" onclick="startGuessGame()">
+            <div>
+                <div class="preview-icon icon-blue">7</div>
+                <h3 data-i18n="limitedAttempts">Kesempatan Terbatas</h3>
+                <p data-i18n="challenge03">TANTANGAN / 03</p>
+            </div>
+            <div class="preview-number" data-i18n="sevenChances">
+                7 KESEMPATAN
+            </div>
+        </div>
+
+        <div class="preview-card" onclick="startSequenceGame()">
+            <div>
+                <div class="preview-icon icon-yellow">+</div>
+                <h3 data-i18n="earnPoints">Raih Poin</h3>
+                <p data-i18n="scoring04">SKOR / 04</p>
+            </div>
+            <div class="preview-number">25+ POINTS</div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<div class="section-divider">
+    <span data-i18n="gameCenter">02 / PUSAT PERMAINAN</span>
+    <span>GRUVBOX EDITION</span>
+</div>
+
+
+<!-- GAME SECTION -->
+
+<section class="game-section" id="games">
+
+    <div class="section-heading">
+        <small data-i18n="playground">02 / AREA BERMAIN</small>
+        <h2 data-i18n="chooseChallenge">Pilih tantanganmu.</h2>
+    </div>
+
+    <div class="score-board">
+        <span data-i18n="totalScore">TOTAL SKOR KAMU</span>
+        <strong id="score">0</strong>
+    </div>
+
+    <!-- CALCULATOR -->
+    <section class="calculator-card">
+        <button class="calculator-toggle" type="button"
+            onclick="toggleCalculator()" aria-expanded="false"
+            aria-controls="calculator-panel" id="calculator-toggle">
+            <span>＋ KALKULATOR BANTUAN</span>
+            <span id="calculator-toggle-icon">▼</span>
+        </button>
+
+        <div id="calculator-panel" class="calculator-panel hidden">
+            <p class="calculator-note">Gunakan kalkulator untuk membantu perhitungan saat bermain.</p>
+            <div class="calculator-display" id="calculator-display"
+                aria-live="polite" aria-label="Layar kalkulator">0</div>
+
+            <div class="calculator-keys">
+                <button type="button" class="calc-key calc-function" onclick="calculatorClear()">AC</button>
+                <button type="button" class="calc-key calc-function" onclick="calculatorDelete()">DEL</button>
+                <button type="button" class="calc-key calc-operator" onclick="calculatorChooseOperator('/')">÷</button>
+                <button type="button" class="calc-key calc-operator" onclick="calculatorChooseOperator('*')">×</button>
+
+                <button type="button" class="calc-key" onclick="calculatorInput('7')">7</button>
+                <button type="button" class="calc-key" onclick="calculatorInput('8')">8</button>
+                <button type="button" class="calc-key" onclick="calculatorInput('9')">9</button>
+                <button type="button" class="calc-key calc-operator" onclick="calculatorChooseOperator('-')">−</button>
+
+                <button type="button" class="calc-key" onclick="calculatorInput('4')">4</button>
+                <button type="button" class="calc-key" onclick="calculatorInput('5')">5</button>
+                <button type="button" class="calc-key" onclick="calculatorInput('6')">6</button>
+                <button type="button" class="calc-key calc-operator" onclick="calculatorChooseOperator('+')">+</button>
+
+                <button type="button" class="calc-key" onclick="calculatorInput('1')">1</button>
+                <button type="button" class="calc-key" onclick="calculatorInput('2')">2</button>
+                <button type="button" class="calc-key" onclick="calculatorInput('3')">3</button>
+                <button type="button" class="calc-key calc-equals" onclick="calculatorCalculate()">=</button>
+
+                <button type="button" class="calc-key calc-zero" onclick="calculatorInput('0')">0</button>
+                <button type="button" class="calc-key" onclick="calculatorInput('.')">.</button>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- MAIN MENU -->
+
+    <main id="main-menu" class="game-card">
+
+        <h2 data-i18n="gameSelection">Pilihan Permainan.</h2>
+
+        <p data-i18n="selectGame">
+            Pilih mode permainan dan uji kemampuan logikamu.
+        </p>
+
+        <button class="game-button" onclick="startGuessGame()"
+            data-i18n="guessButton">
+            01 — TEBAK ANGKA
+        </button>
+
+        <button class="game-button" onclick="startSequenceGame()"
+            data-i18n="sequenceButton">
+            02 — DERET LOGIKA MATEMATIKA
+        </button>
+
+        <button class="game-button exit-button"
+            onclick="exitGame()"
+            data-i18n="exit">
+            KELUAR
+        </button>
+
+    </main>
+
+
+    <!-- GAME AREA -->
+
+    <section id="game-area" class="game-card hidden">
+
+        <h2 id="game-title"></h2>
+
+        <p id="game-description"></p>
+
+        <div id="game-content"></div>
+
+        <p id="feedback" aria-live="polite"></p>
+
+        <button class="game-button help-button"
+            onclick="showInstructions()"
+            data-i18n="howToPlay">
+            CARA BERMAIN
+        </button>
+
+        <button class="game-button back-button"
+            onclick="backToMenu()"
+            data-i18n="backMenu">
+            KEMBALI KE MENU
+        </button>
+
+    </section>
+
+
+    <!-- INSTRUCTION AREA -->
+
+    <section id="instruction-area" class="game-card hidden">
+
+        <h2 class="instruction-title" data-i18n="howToPlay">
+            Cara Bermain.
+        </h2>
+
+        <div id="instruction-content"></div>
+
+        <button class="game-button help-button"
+            onclick="backToGame()"
+            data-i18n="backGame">
+            KEMBALI KE PERMAINAN
+        </button>
+
+        <button class="game-button back-button"
+            onclick="backToMenu()"
+            data-i18n="backMenu">
+            KEMBALI KE MENU
+        </button>
+
+    </section>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer id="about">
+    <span>LOGICCRAFT © 2026</span>
+    <span data-i18n="builtWith">DIBUAT DENGAN HTML / CSS / JAVASCRIPT</span>
+    <span>POWERED BY GRUVBOX</span>
+</footer>
+
+
+    <script src="script.js" defer></script>
+
+</body>
+</html>
