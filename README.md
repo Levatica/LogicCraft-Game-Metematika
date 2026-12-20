@@ -7,6 +7,9 @@ Website Ini dibuat oleh kelompok dari Mata Kuliah Logika Matematika :
 - Anderi Yanto
 - Muhammad Sa'dillah
 
+# Website
+https://logiccraft-game-metematika.vercel.app/
+
 Thanks Sudah Mampir, dan mencobanya!
 
 # Preview
