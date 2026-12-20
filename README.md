@@ -7,7 +7,7 @@ Website Ini dibuat oleh kelompok dari Mata Kuliah Logika Matematika :
 - Anderi Yanto
 - Muhammad Sa'dillah
 
-Thanks Sudah Mampir, dan mencobanya 🌷🌷🌷
+Thanks Sudah Mampir, dan mencobanya!
 
 # Preview
 Preview 1 :
